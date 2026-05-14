@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JSON Display</title>
+</head>
+<body>
+
+<script>
+
+fetch("books.json")
+.then(response => response.json())
+.then(data => {
+
+    // a
+    console.log("First book title:");
+    console.log(data.books[0].title);
+
+    // b
+    console.log("Second book author:");
+    console.log(data.books[1].author);
+
+    // c
+    console.log("Genres of all books:");
+
+    data.books.forEach(book => {
+        console.log(book.genres);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
